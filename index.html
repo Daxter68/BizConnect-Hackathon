@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizConnect - Jamaica's Small Business Network</title>
+
+  <!-- Google Fonts - Poppins is clean and easy to read -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       NAVIGATION BAR
+       Fixed to the top of every page
+  ================================================ -->
+  <nav id="navbar">
+    <div class="nav-container">
+
+      <!-- Logo - clicking it goes home -->
+      <a class="logo" onclick="showPage('home')">Biz<span>Connect</span></a>
+
+      <!-- Nav links - hidden on mobile, shown by hamburger button -->
+      <div class="nav-links" id="navLinks">
+        <a onclick="showPage('feed')">Browse</a>
+        <a onclick="showPage('consult')">Consulting</a>
+        <a onclick="showPage('login')" class="btn-outline-sm">Log in</a>
+        <a onclick="showPage('signup')" class="btn-primary-sm">List your business</a>
+      </div>
+
+      <!-- Hamburger icon for mobile screens -->
+      <button class="hamburger" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+
+  <!-- ================================================
+       PAGE: HOME / LANDING PAGE
+       First thing visitors see
+  ================================================ -->
+  <div id="page-home" class="page active">
+
+    <!-- Big hero intro section -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-label">Jamaica's small business network</p>
+        <h1>Where local businesses <span class="highlight">grow together</span></h1>
+        <p class="hero-desc">
+          Advertise your services, find consulting partners, and connect
+          with customers across the island — all in one place.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="showPage('signup')">List your business — it's free</button>
+          <button class="btn-outline" onclick="showPage('feed')">Explore businesses</button>
+        </div>
+      </div>
+
+      <!-- Stat boxes on the right side of the hero -->
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-number">340+</span>
+          <span class="stat-label">Businesses listed</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">80+</span>
+          <span class="stat-label">Consulting matches</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Industries covered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured businesses - 3 cards pulled from our JS data -->
+    <section class="section">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">Featured</p>
+          <h2>Businesses on the platform</h2>
+        </div>
+        <a class="see-all-link" onclick="showPage('feed')">See all →</a>
+      </div>
+      <!-- JavaScript fills this div with business cards -->
+      <div class="cards-grid" id="homeCards"></div>
+    </section>
+
+    <!-- How it works - 3 steps -->
+    <section class="section how-section">
+      <div class="section-top centered">
+        <p class="eyebrow">How it works</p>
+        <h2>Up and running in minutes</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create your profile</h3>
+          <p>Set up your free business page with services, photos, and contact details.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Get discovered</h3>
+          <p>Customers and partners find you through search and the consulting board.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Grow together</h3>
+          <p>Collect reviews, respond to inquiries, and form consulting partnerships.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA to push signups -->
+    <section class="cta-banner">
+      <h2>Ready to put your business on the map?</h2>
+      <p>Join hundreds of Jamaican businesses growing on BizConnect — completely free.</p>
+      <button class="btn-white" onclick="showPage('signup')">Get started for free</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <p class="logo">Biz<span>Connect</span></p>
+        <p class="footer-tagline">Jamaica's small business network.</p>
+        <div class="footer-links">
+          <a onclick="showPage('feed')">Browse</a>
+          <a onclick="showPage('consult')">Consulting</a>
+          <a onclick="showPage('login')">Log in</a>
+          <a onclick="showPage('signup')">Sign up</a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- end #page-home -->
+
+
+  <!-- ================================================
+       PAGE: FEED / BROWSE BUSINESSES
+       Search + filter + business cards
+  ================================================ -->
+  <div id="page-feed" class="page">
+    <div class="page-wrapper">
+
+      <div class="page-header">
+        <h1>Browse businesses</h1>
+        <p>Discover services from small businesses across Jamaica</p>
+      </div>
+
+      <!-- Search bar with text input + 2 dropdowns -->
+      <div class="search-bar">
+
+        <div class="search-input-wrap">
+          <!-- Magnifying glass icon inside the input -->
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search businesses or services..."
+            oninput="filterListings()"
+          />
+        </div>
+
+        <!-- Filter by category -->
+        <select id="catFilter" onchange="filterListings()">
+          <option value="">All categories</option>
+          <option>Marketing</option>
+          <option>Technology</option>
+          <option>Food &amp; Catering</option>
+          <option>Legal</option>
+          <option>Design</option>
+          <option>Finance</option>
+          <option>Health &amp; Wellness</option>
+          <option>Education</option>
+        </select>
+
+        <!-- Filter by minimum star rating -->
+        <select id="ratingFilter" onchange="filterListings()">
+          <option value="">Any rating</option>
+          <option value="4">4+ stars</option>
+          <option value="3">3+ stars</option>
+        </select>
+
+      </div>
+
+      <!-- Shows "Showing X of Y businesses" text -->
+      <p class="results-count" id="resultsMeta">Showing all businesses</p>
+
+      <!-- JS injects business cards here -->
+      <div class="cards-grid" id="feedCards"></div>
+
+      <!-- Only shows when no results match -->
+      <div class="empty-state hidden" id="noResults">
+        <p style="font-size: 2rem;">🔍</p>
+        <p>No businesses match your search. Try different keywords or filters.</p>
+      </div>
+
+    </div>
+  </div><!-- end #page-feed -->
+
+
+  <!-- ================================================
+       PAGE: BUSINESS PROFILE
+       Full details for one business.
+       All content is injected by JavaScript.
+  ================================================ -->
+  <div id="page-profile" class="page">
+    <div class="page-wrapper">
+
+      <!-- Go back to the browse page -->
+      <button class="back-btn" onclick="showPage('feed')">← Back to listings</button>
+
+      <!-- Profile header: avatar, name, rating, location -->
+      <div id="profileHero"></div>
+
+      <!-- Two-column layout below the header -->
+      <div class="profile-layout">
+        <!-- Left column: About, Services, Reviews -->
+        <div id="profileMain"></div>
+        <!-- Right column: Rating summary, Contact info, Inquiry form -->
+        <div id="profileSidebar"></div>
+      </div>
+
+    </div>
+  </div><!-- end #page-profile -->
+
+
+  <!-- ================================================
+       PAGE: CONSULTING BOARD
+       Businesses post what they need or can offer
+  ================================================ -->
+  <div id="page-consult" class="page">
+    <div class="page-wrapper">
+
+      <div class="page-header">
+        <h1>Consulting board</h1>
+        <p>Post what your business needs or offer your expertise to others</p>
+        <!-- Opens the modal below -->
+        <button class="btn-primary" onclick="openPostModal()">+ Post a need</button>
+      </div>
+
+      <!-- Tab buttons to filter posts -->
+      <div class="filter-tabs">
+        <button class="tab active" onclick="filterConsult('all', this)">All posts</button>
+        <button class="tab" onclick="filterConsult('need', this)">Looking for</button>
+        <button class="tab" onclick="filterConsult('offer', this)">Offering</button>
+      </div>
+
+      <!-- JS fills this with consulting post cards -->
+      <div id="consultGrid"></div>
+
+    </div>
+
+    <!-- -----------------------------------------------
+         MODAL: New consulting post form
+         Sits outside the page wrapper, hidden by default
+    ----------------------------------------------- -->
+    <div class="modal-overlay hidden" id="postModal">
+      <div class="modal-box">
+
+        <button class="modal-close" onclick="closePostModal()">✕</button>
+        <h2>Post to consulting board</h2>
+
+        <form onsubmit="submitPost(event)">
+
+          <!-- Are you looking for help or offering help? -->
+          <div class="form-group">
+            <label>Post type</label>
+            <div class="radio-row">
+              <label><input type="radio" name="ptype" value="need" checked /> Looking for something</label>
+              <label><input type="radio" name="ptype" value="offer" /> Offering something</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="postTitle" placeholder="e.g. Looking for a graphic designer" required />
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <select id="postCat">
+              <option>Marketing</option>
+              <option>Technology</option>
+              <option>Design</option>
+              <option>Finance</option>
+              <option>Legal</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Details</label>
+            <textarea id="postDetails" rows="3" placeholder="Describe what you need or what you're offering..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Your business name</label>
+            <input type="text" id="postBiz" placeholder="e.g. TechLab JA" required />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Publish post</button>
+
+        </form>
+      </div>
+    </div>
+
+  </div><!-- end #page-consult -->
+
+
+  <!-- ================================================
+       PAGE: LOGIN
+  ================================================ -->
+  <div id="page-login" class="page">
+    <div class="auth-layout">
+
+      <!-- Left: login form -->
+      <div class="auth-form-side">
+        <p class="logo auth-logo" onclick="showPage('home')">Biz<span>Connect</span></p>
+        <h2>Welcome back</h2>
+        <p class="auth-subtitle">Log in to manage your business profile</p>
+
+        <form onsubmit="handleLogin(event)">
+
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="loginEmail" placeholder="you@business.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required />
+          </div>
+
+          <!-- Checkbox and forgot password link on the same line -->
+          <div class="form-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" /> Remember me
+            </label>
+            <a class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">Log in</button>
+
+        </form>
+
+        <p class="switch-page">
+          Don't have an account? <a onclick="showPage('signup')">Sign up free →</a>
+        </p>
+
+        <div class="divider"><span>or continue with</span></div>
+
+        <!-- Social login options -->
+        <div class="social-buttons">
+          <button class="social-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right: blue decorative panel with testimonial -->
+      <div class="auth-visual-side">
+        <div class="auth-quote-box">
+          <blockquote>"BizConnect helped us land 3 new consulting partnerships in our first month."</blockquote>
+          <cite>— Marcus T., TechLab JA</cite>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end #page-login -->
+
+
+  <!-- ================================================
+       PAGE: SIGN UP
+  ================================================ -->
+  <div id="page-signup" class="page">
+    <div class="auth-layout">
+
+      <!-- Left: registration form -->
+      <div class="auth-form-side">
+        <p class="logo auth-logo" onclick="showPage('home')">Biz<span>Connect</span></p>
+        <h2>List your business</h2>
+        <p class="auth-subtitle">Free forever. Set up in minutes.</p>
+
+        <form onsubmit="handleSignup(event)" id="signupForm">
+
+          <!-- Business name and category side by side -->
+          <div class="two-col">
+            <div class="form-group">
+              <label>Business name</label>
+              <input type="text" id="bizName" placeholder="Sunrise Creative Co." required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="bizCat">
+                <option>Marketing</option>
+                <option>Technology</option>
+                <option>Food &amp; Catering</option>
+                <option>Legal</option>
+                <option>Design</option>
+                <option>Finance</option>
+                <option>Health &amp; Wellness</option>
+                <option>Education</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Your name</label>
+            <input type="text" id="ownerName" placeholder="Full name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="signupEmail" placeholder="you@business.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signupPass" placeholder="Min. 8 characters" required />
+          </div>
+
+          <div class="form-group">
+            <label>Business description</label>
+            <textarea id="bizDesc" rows="2" placeholder="Tell people what your business does..."></textarea>
+          </div>
+
+          <!-- All 14 parishes of Jamaica -->
+          <div class="form-group">
+            <label>Location (parish)</label>
+            <select id="bizLocation">
+              <option>Kingston</option>
+              <option>St. Andrew</option>
+              <option>St. James</option>
+              <option>Clarendon</option>
+              <option>Manchester</option>
+              <option>St. Ann</option>
+              <option>Westmoreland</option>
+              <option>Hanover</option>
+              <option>St. Elizabeth</option>
+              <option>Trelawny</option>
+              <option>Portland</option>
+              <option>St. Thomas</option>
+              <option>St. Mary</option>
+              <option>St. Catherine</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label" style="margin-bottom: 16px;">
+            <input type="checkbox" required /> I agree to the terms of service
+          </label>
+
+          <button type="submit" class="btn-primary full-width">Create free account →</button>
+
+        </form>
+
+        <p class="switch-page">Already have an account? <a onclick="showPage('login')">Log in</a></p>
+
+      </div>
+
+      <!-- Right: list of what you get for free -->
+      <div class="auth-visual-side">
+        <div class="auth-benefits">
+          <h3>What you get for free</h3>
+          <ul class="benefits-list">
+            <li>✓ Business profile page</li>
+            <li>✓ Appear in search results</li>
+            <li>✓ Receive reviews and ratings</li>
+            <li>✓ Access to consulting board</li>
+            <li>✓ Direct inquiries from clients</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end #page-signup -->
+
+
+  <!-- ================================================
+       TOAST NOTIFICATION
+       Small popup at the bottom for feedback messages.
+       JS shows/hides this automatically.
+  ================================================ -->
+  <div class="toast hidden" id="toast"></div>
+
+
+  <!-- JS file loaded last so the HTML is ready when it runs -->
+  <script src="app.js"></script>
+
+</body>
+</html>
